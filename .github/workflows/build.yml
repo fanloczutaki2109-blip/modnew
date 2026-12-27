@@ -5,10 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -o hon-phe-lieu-mod.zip
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
+        with:
+          distribution: temurin
+          java-version: 17
       - uses: gradle/actions/setup-gradle@v3
-        with: { gradle-version: '8.8' }
+        with:
+          gradle-version: '8.8'
       - run: gradle build
       - uses: actions/upload-artifact@v4
-        with: { name: mod-jar, path: build/libs/*.jar }
+        with:
+          name: mod-jar
+          path: build/libs/*.jar
